@@ -7,20 +7,28 @@ import ArrowRight from "reicon/icons/ArrowRight";
 import ArrowUpRight from "reicon/icons/ArrowUpRight";
 import BellAlert from "reicon/icons/BellAlert";
 import Bug from "reicon/icons/Bug";
+import CalendarTick from "reicon/icons/CalendarTick";
 import ChartLine from "reicon/icons/ChartLine";
 import Danger from "reicon/icons/Danger";
+import DocumentText from "reicon/icons/DocumentText";
 import Globe from "reicon/icons/Globe";
+import Hierarchy from "reicon/icons/Hierarchy";
 import Link from "reicon/icons/Link";
 import Package from "reicon/icons/Package";
+import PlayCircle from "reicon/icons/PlayCircle";
 
 const features = [
-  { icon: Activity, title: "Uptime monitors", text: "HTTP and TCP checks, also from inside private networks." },
+  { icon: Activity, title: "Uptime monitors", text: "HTTP and TCP checks with latency and body assertions." },
+  { icon: Hierarchy, title: "Private agents", text: "Check targets inside a VPC or Docker network." },
   { icon: Globe, title: "Status pages", text: "Public pages with components and 90-day uptime bars." },
   { icon: Danger, title: "Incidents", text: "Failures open an incident. Recovery resolves it." },
+  { icon: CalendarTick, title: "Maintenance windows", text: "Planned work does not count as downtime." },
+  { icon: BellAlert, title: "Notifications", text: "Email, webhooks, Slack and Discord." },
   { icon: Bug, title: "Error tracking", text: "Point an official Sentry SDK at Owlee." },
+  { icon: PlayCircle, title: "Session replay", text: "Watch what the user did before an error." },
+  { icon: DocumentText, title: "Logs", text: "OpenTelemetry logs with search and live tail." },
   { icon: ChartLine, title: "Web analytics", text: "Cookieless page views, events and Web Vitals." },
   { icon: Link, title: "Short links", text: "Links on your own domain, with click counts." },
-  { icon: BellAlert, title: "Notifications", text: "Email, webhooks, Slack and Discord." },
   { icon: Package, title: "One binary", text: "Rust server with SQLite or Postgres." },
 ];
 ---
@@ -31,7 +39,7 @@ const features = [
     "@type": "SoftwareApplication",
     name: "Owlee by coolLabs",
     url: "https://owlee.io/",
-    description: "An open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking and web analytics. Coming soon.",
+    description: "An open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking, session replay, logs and web analytics. Coming soon.",
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -51,7 +59,7 @@ const features = [
       <span class="block">everything you run<span class="text-brand">.</span></span>
     </h1>
     <p class="mx-auto mt-5 max-w-2xl text-base text-pretty text-fg-dim md:text-lg">
-      The best parts of Uptime Kuma, Better Stack, Statuspage, Sentry and PostHog, grown into one self-hosted monitoring app.
+      The best parts of PostHog, Sentry, Better Stack, Statuspage and Datadog, grown into one self-hosted monitoring app.
       <span class="mt-3 block font-medium text-brand-light">Coming soon. Follow along for the launch.</span>
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">

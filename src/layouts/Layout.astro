@@ -15,7 +15,7 @@ const {
 
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "") || "/", Astro.site).href;
 const ogImage = new URL("/og-image.png", Astro.site).href;
-const ogImageAlt = "Owlee: keep an eye on everything you run. The best parts of Uptime Kuma, Better Stack, Statuspage, Sentry and PostHog, grown into one self-hosted monitoring app. Coming soon.";
+const ogImageAlt = "Owlee: keep an eye on everything you run. The best parts of PostHog, Sentry, Better Stack, Statuspage and Datadog, grown into one self-hosted monitoring app. Coming soon.";
 ---
 
 <!doctype html>
