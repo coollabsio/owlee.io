@@ -1,7 +1,8 @@
 # Owlee by coolLabs
 
-Owlee is an open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking, session replay, logs and cookieless web analytics. It is coming soon.
+Owlee is an open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking, session replay, logs, traces and cookieless web analytics. Version 0.1.0 is out.
 
 - [Owlee](https://owlee.io/)
 - [Source code](https://github.com/coollabsio/owlee)
-- [Launch updates on X](https://x.com/heyandras)
+- [Release notes for 0.1.0](https://github.com/coollabsio/owlee/releases/tag/v0.1.0)
+- [Updates on X](https://x.com/heyandras)

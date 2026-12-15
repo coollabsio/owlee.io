@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
-import { github, x } from "../data/links.js";
+import { github, release } from "../data/links.js";
 import Activity from "reicon/icons/Activity";
 import ArrowRight from "reicon/icons/ArrowRight";
 import ArrowUpRight from "reicon/icons/ArrowUpRight";
@@ -16,20 +16,28 @@ import Hierarchy from "reicon/icons/Hierarchy";
 import Link from "reicon/icons/Link";
 import Package from "reicon/icons/Package";
 import PlayCircle from "reicon/icons/PlayCircle";
+import People from "reicon/icons/People";
+import Plug from "reicon/icons/Plug";
+import Code from "reicon/icons/Code";
+import ToggleOn from "reicon/icons/ToggleOn";
 
 const features = [
   { icon: Activity, title: "Uptime monitors", text: "HTTP and TCP checks with latency and body assertions." },
-  { icon: Hierarchy, title: "Private agents", text: "Check targets inside a VPC or Docker network." },
-  { icon: Globe, title: "Status pages", text: "Public pages with components and 90-day uptime bars." },
+  { icon: Hierarchy, title: "Private agents", text: "Check Postgres, MySQL, Redis, HTTP and TCP inside a private network." },
+  { icon: Globe, title: "Status pages", text: "Public pages with 90-day uptime bars, on your own hostname." },
   { icon: Danger, title: "Incidents", text: "Failures open an incident. Recovery resolves it." },
   { icon: CalendarTick, title: "Maintenance windows", text: "Planned work does not count as downtime." },
   { icon: BellAlert, title: "Notifications", text: "Email, webhooks, Slack and Discord." },
   { icon: Bug, title: "Error tracking", text: "Point an official Sentry SDK at Owlee." },
   { icon: PlayCircle, title: "Session replay", text: "Watch what the user did before an error." },
-  { icon: DocumentText, title: "Logs", text: "OpenTelemetry logs with search and live tail." },
+  { icon: DocumentText, title: "Logs and traces", text: "OpenTelemetry logs with live tail, and traces." },
   { icon: ChartLine, title: "Web analytics", text: "Cookieless page views, events and Web Vitals." },
+  { icon: Plug, title: "PostHog SDKs", text: "Send events, errors, logs and recordings with PostHog SDKs." },
+  { icon: ToggleOn, title: "Feature flags", text: "Rollouts, variants and payloads for PostHog SDKs." },
   { icon: Link, title: "Short links", text: "Links on your own domain, with click counts." },
-  { icon: Package, title: "One binary", text: "Rust server with SQLite or Postgres." },
+  { icon: People, title: "Teams", text: "Workspaces, invitations and an audit log." },
+  { icon: Code, title: "API and MCP", text: "API tokens, an OpenAPI description and an MCP server." },
+  { icon: Package, title: "One binary", text: "Go server with SQLite or Postgres." },
 ];
 ---
 
@@ -39,7 +47,9 @@ const features = [
     "@type": "SoftwareApplication",
     name: "Owlee by coolLabs",
     url: "https://owlee.io/",
-    description: "An open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking, session replay, logs and web analytics. Coming soon.",
+    description: "An open-source, self-hosted app for uptime monitoring, status pages, incidents, error tracking, session replay, logs, traces and web analytics.",
+    softwareVersion: "0.1.0",
+    downloadUrl: release,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -60,11 +70,11 @@ const features = [
     </h1>
     <p class="mx-auto mt-5 max-w-2xl text-base text-pretty text-fg-dim md:text-lg">
       The best parts of PostHog, Sentry, Better Stack, Statuspage and Datadog, grown into one self-hosted monitoring app.
-      <span class="mt-3 block font-medium text-brand-light">Coming soon. Follow along for the launch.</span>
+      <a class="mt-3 block font-medium text-brand-light underline decoration-brand/40 underline-offset-2 transition-colors hover:decoration-brand-light" href={release}>Version 0.1.0 is out. Read the release notes.</a>
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a class="btn btn-primary btn-lg" href={x} target="_blank" rel="noopener">
-        Get launch updates on X <Icon icon={ArrowUpRight} class="size-4" />
+      <a class="btn btn-primary btn-lg" href={github}>
+        Get started on GitHub <Icon icon={ArrowUpRight} class="size-4" />
       </a>
       <a class="btn btn-neutral btn-lg" href="#features">See features</a>
     </div>
@@ -108,16 +118,7 @@ const features = [
     <div class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-dashed border-brand/40 bg-brand/[0.06] px-5 py-4 text-sm text-fg-dim">
       <span class="size-1.5 rounded-full bg-brand-light"></span>
       <span class="font-medium text-fg">And this is only the start.</span>
-      <span>More features are on the way. <a class="text-brand-light underline decoration-brand/40 underline-offset-2 transition-colors hover:decoration-brand-light" href={x} target="_blank" rel="noopener">Tell us what you need</a>.</span>
+      <span>More features are on the way. <a class="text-brand-light underline decoration-brand/40 underline-offset-2 transition-colors hover:decoration-brand-light" href={`${github}/issues`}>Tell us what you need</a>.</span>
     </div>
-  </section>
-
-  <section id="coming-soon" class="mt-28 scroll-mt-20 px-4">
-    <p class="eyebrow">Coming soon</p>
-    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-fg md:text-3xl">Owlee is almost ready</h2>
-    <p class="mx-auto mt-3 max-w-xl text-sm text-fg-faint">Follow along on X to know when it ships.</p>
-    <a class="btn btn-primary btn-lg mt-8" href={x} target="_blank" rel="noopener">
-      Follow @heyandras on X <Icon icon={ArrowUpRight} class="size-4" />
-    </a>
   </section>
 </Layout>

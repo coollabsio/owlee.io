@@ -10,12 +10,12 @@ export interface Props {
 
 const {
   title,
-  description = "Open-source uptime monitoring, status pages, incidents, error tracking and web analytics. Coming soon.",
+  description = "Open-source uptime monitoring, status pages, incidents, error tracking, logs and web analytics. Version 0.1.0 is out.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/\/$/, "") || "/", Astro.site).href;
-const ogImage = new URL("/og-image.png?v=2", Astro.site).href;
-const ogImageAlt = "Owlee: keep an eye on everything you run. The best parts of PostHog, Sentry, Better Stack, Statuspage and Datadog, grown into one self-hosted monitoring app. Coming soon.";
+const ogImage = new URL("/og-image.png?v=3", Astro.site).href;
+const ogImageAlt = "Owlee: keep an eye on everything you run. The best parts of PostHog, Sentry, Better Stack, Statuspage and Datadog, grown into one self-hosted monitoring app. Version 0.1.0 is out.";
 ---
 
 <!doctype html>
