@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { comparisons } from "../../data/comparisons.js";
+---
+
+<Layout
+  title="Compare Owlee"
+  description="Short comparisons of Owlee with Sentry, Uptime Kuma, Better Stack, PostHog and OneUptime."
+>
+  <div class="px-4">
+    <p class="eyebrow">Compare</p>
+    <h1 class="mx-auto mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-fg md:text-5xl">Compare Owlee</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-base text-pretty text-fg-dim">
+      Short notes on tools people compare with Owlee. One self-hosted Go binary, Apache 2.0, v0.1.0.
+    </p>
+  </div>
+  <ul class="mx-auto mt-10 grid max-w-3xl gap-3 px-4 text-left">
+    {
+      comparisons.map((page) => (
+        <li>
+          <a
+            href={`/compare/${page.slug}`}
+            class="card block p-4 transition-colors hover:bg-white/[0.07] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <span class="text-sm font-medium text-fg">{page.title}</span>
+            <span class="mt-1 block text-sm text-fg-faint">{page.summary}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>
