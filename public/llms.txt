@@ -6,3 +6,7 @@ Owlee is an open-source, self-hosted app for uptime monitoring, status pages, in
 - [Source code](https://github.com/coollabsio/owlee)
 - [Release notes for 0.1.0](https://github.com/coollabsio/owlee/releases/tag/v0.1.0)
 - [Updates on X](https://x.com/heyandras)
+- [Install](https://github.com/coollabsio/owlee/blob/main/docs/install.md)
+- [Configuration](https://github.com/coollabsio/owlee/blob/main/docs/configuration.md)
+- [Usage](https://github.com/coollabsio/owlee/blob/main/docs/usage.md)
+- [Development](https://github.com/coollabsio/owlee/blob/main/docs/development.md)
