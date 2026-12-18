@@ -3,13 +3,18 @@ import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import Roadmap from "reicon/icons/Roadmap";
 import ArrowRight from "reicon/icons/ArrowRight";
-import { comparisons } from "../../data/comparisons.js";
+import { categories, comparisons } from "../../data/comparisons.js";
 import { issues } from "../../data/links.js";
+
+const groups = categories.map((category) => ({
+  ...category,
+  pages: comparisons.filter((page) => page.category === category.id),
+}));
 ---
 
 <Layout
   title="Compare Owlee"
-  description="Short, honest comparisons of Owlee with Sentry, Uptime Kuma, Better Stack, PostHog and OneUptime. Each one fits on a screen."
+  description="Short, honest comparisons of Owlee with uptime monitors, status pages, error trackers, observability platforms and web analytics. Each one fits on a screen."
 >
   <div class="px-4">
     <p class="eyebrow">Compare</p>
@@ -29,23 +34,28 @@ import { issues } from "../../data/links.js";
       </div>
     </aside>
 
-    <ul class="mt-6 grid gap-3">
-      {
-        comparisons.map((page) => (
-          <li>
-            <a
-              href={`/compare/${page.slug}`}
-              class="card group flex items-center gap-4 p-4 transition-colors hover:bg-white/[0.07] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-medium text-fg">{page.title}</span>
-                <span class="mt-1 block text-sm text-fg-faint">{page.summary}</span>
-              </span>
-              <Icon icon={ArrowRight} class="size-4 shrink-0 text-fg-faint transition-transform group-hover:translate-x-0.5" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      groups.map((group) => (
+        <section class="mt-10" aria-labelledby={`group-${group.id}`}>
+          <h2 id={`group-${group.id}`} class="text-sm font-medium text-fg">{group.title}</h2>
+          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+            {group.pages.map((page) => (
+              <li>
+                <a
+                  href={`/compare/${page.slug}`}
+                  class="card group flex h-full items-center gap-4 p-4 transition-colors hover:bg-white/[0.07] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm font-medium text-fg">{page.title}</span>
+                    <span class="mt-1 block text-sm text-fg-faint">{page.summary}</span>
+                  </span>
+                  <Icon icon={ArrowRight} class="size-4 shrink-0 text-fg-faint transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </Layout>
