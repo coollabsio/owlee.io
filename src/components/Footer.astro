@@ -1,6 +1,6 @@
 ---
 import { github } from "../data/links.js";
-import { comparisons } from "../data/comparisons.js";
+import { categories, comparisons } from "../data/comparisons.js";
 
 const columns = [
   {
@@ -14,7 +14,12 @@ const columns = [
   },
   {
     title: "Compare",
-    links: comparisons.map((page) => ({ label: `vs ${page.name}`, href: `/compare/${page.slug}` })),
+    wide: true,
+    links: categories.flatMap((category) =>
+      comparisons
+        .filter((page) => page.category === category.id)
+        .map((page) => ({ label: `vs ${page.name}`, href: `/compare/${page.slug}` })),
+    ),
   },
   {
     title: "coolLabs",
@@ -37,8 +42,8 @@ const columns = [
 ---
 
 <footer class="mt-32">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-    <div class="lg:col-span-3 xl:col-span-2">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+    <div class="sm:col-span-2 lg:col-span-4 xl:col-span-2">
       <a href="/" class="flex items-center gap-2">
         <img src="/favicon.svg" alt="" class="size-6" />
         <span class="text-base font-semibold tracking-tight text-fg">Owlee</span>
@@ -49,11 +54,11 @@ const columns = [
     </div>
     {
       columns.map((column) => (
-        <div>
+        <div class:list={[column.wide && "sm:col-span-2"]}>
           <h3 class="eyebrow">{column.title}</h3>
-          <ul class="mt-3 space-y-2 text-sm">
+          <ul class:list={["mt-3 text-sm", column.wide ? "columns-2 gap-x-6" : "space-y-2"]}>
             {column.links.map((link) => (
-              <li><a href={link.href} class="text-fg-dim transition-colors hover:text-fg">{link.label}</a></li>
+              <li class:list={[column.wide && "mb-2 break-inside-avoid"]}><a href={link.href} class="text-fg-dim transition-colors hover:text-fg">{link.label}</a></li>
             ))}
           </ul>
         </div>
