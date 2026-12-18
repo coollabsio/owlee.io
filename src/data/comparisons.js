@@ -1,30 +1,48 @@
-// Short comparisons. Owlee facts come from owlee.io and the Owlee README.
-// Competitor cells stay on public product facts. No pricing, no benchmarks.
+// Owlee facts come from the coollabsio/owlee README and docs/usage.md.
+// Rival cells stay on well known public product facts. No pricing, no benchmarks.
+// A cell is true (has it) or false (does not). An Owlee gap that is being
+// worked on sets `status` to "progress" or "planned" and lists its `issues`.
+const cron = { label: "Cron and heartbeat monitors", owlee: false, status: "progress", issues: [86, 98] };
+const singleBinary = { label: "Self-host as one binary", owlee: true };
+const managedCloud = { label: "Managed cloud", owlee: false };
+
 export const comparisons = [
   {
     slug: "owlee-vs-sentry",
     name: "Sentry",
     title: "Owlee vs Sentry",
     description:
-      "Owlee is one self-hosted Go binary for errors, session replay, logs, traces, uptime and status pages. Sentry is a deeper APM and SDK platform with a heavier self-host stack.",
-    summary: "Status pages and one Go binary, against Sentry's deeper APM and SDKs.",
+      "Owlee vs Sentry: a short, honest comparison. Owlee takes Sentry SDK errors and replays in one self-hosted Go binary, with uptime and status pages. Sentry goes deeper on performance.",
+    summary: "Sentry SDK errors and replay in one binary, against Sentry's deeper performance tooling.",
     answer:
-      "Owlee does error tracking, session replay, logs and traces, and includes public status pages, in one Go binary. Sentry goes deeper on APM and SDKs. Self-hosting Sentry is a large multi-service stack.",
+      "Pick Owlee if you want Sentry SDK errors, replay, uptime and status pages in one small self-hosted app. Pick Sentry if you need performance monitoring, cron monitors or a managed cloud today.",
+    rows: [
+      { label: "Errors from Sentry SDKs", owlee: true, other: true },
+      { label: "Session replay", owlee: true, other: true },
+      { label: "Logs and distributed traces", owlee: true, other: true },
+      { label: "Performance from Sentry SDK transactions", owlee: false, other: true, status: "planned", issues: [89] },
+      { ...cron, other: true },
+      { label: "User feedback", owlee: false, other: true, status: "planned", issues: [88] },
+      { label: "Uptime monitors", owlee: true, other: true },
+      { label: "Public status pages", owlee: true, other: false },
+      { label: "Cookieless web analytics", owlee: true, other: false },
+      { ...singleBinary, other: false },
+      { label: "Apache 2.0 license", owlee: true, other: false },
+      { ...managedCloud, other: true },
+    ],
     pickOwlee: [
-      "You want errors, replay, logs, traces, uptime and status pages in one install.",
-      "You want Apache 2.0, one Go server, and SQLite or Postgres.",
+      "You want errors, replay, uptime and status pages in one install.",
+      "You want to keep your Sentry SDKs and run a small server.",
     ],
     pickOther: [
-      "You want Sentry's deeper APM and broader SDK coverage.",
-      "You will run Sentry's multi-service stack, or use Sentry cloud.",
+      "You need performance monitoring from Sentry SDKs now.",
+      "You want a managed service, or a mature product.",
     ],
-    rows: [
-      { label: "Install", owlee: "One Go binary, SQLite or Postgres", other: "Multi-service stack, or Sentry cloud" },
-      { label: "Errors and replay", owlee: "Sentry SDKs and session replay", other: "Errors, replay, and a broader SDK set" },
-      { label: "Logs and traces", owlee: "OpenTelemetry logs and traces", other: "Logs, traces, and deeper APM" },
-      { label: "Uptime", owlee: "HTTP and TCP monitors, incidents", other: "URL uptime checks" },
-      { label: "Status pages", owlee: "Public pages on your hostname", other: "No status page product" },
-      { label: "Maturity", owlee: "v0.1.0", other: "Mature product" },
+    faq: [
+      {
+        q: "Do I need to change my Sentry SDK code?",
+        a: "No. Point the SDK DSN at Owlee. It stores errors and browser replays. Send logs and traces with OpenTelemetry.",
+      },
     ],
   },
   {
@@ -32,23 +50,35 @@ export const comparisons = [
     name: "Uptime Kuma",
     title: "Owlee vs Uptime Kuma",
     description:
-      "Owlee is one Go binary for uptime, status pages, errors, logs, traces and cookieless analytics. Uptime Kuma is a mature self-hosted tool for uptime and status pages.",
-    summary: "Uptime and status pages, plus errors, logs and analytics, against a mature uptime tool.",
+      "Owlee vs Uptime Kuma: a short, honest comparison. Both are free, self-hosted uptime monitors with status pages. Owlee adds errors, logs, traces and analytics. Uptime Kuma has more check types.",
+    summary: "Uptime and status pages plus errors, logs and analytics, against a mature uptime tool.",
     answer:
-      "Both are self-hosted and cover uptime monitors and status pages. Owlee also does incidents, errors, session replay, logs, traces and cookieless analytics in the same Go binary. Uptime Kuma stays a mature tool for uptime and status pages.",
+      "Pick Uptime Kuma if you only need uptime checks and status pages, with many check types. Pick Owlee if you also want errors, logs, traces and analytics in the same app.",
+    rows: [
+      { label: "HTTP and TCP monitors", owlee: true, other: true },
+      { label: "Postgres, MySQL and Redis checks", owlee: true, other: true },
+      { label: "Ping and DNS monitors", owlee: false, other: true },
+      { ...cron, label: "Push and heartbeat monitors", other: true },
+      { label: "Public status pages", owlee: true, other: true },
+      { label: "Maintenance windows", owlee: true, other: true },
+      { label: "Error tracking and session replay", owlee: true, other: false },
+      { label: "Logs and traces", owlee: true, other: false },
+      { label: "Cookieless web analytics", owlee: true, other: false },
+      { label: "Free and open source", owlee: true, other: true },
+    ],
     pickOwlee: [
-      "You want errors, logs, traces and analytics in the same app as uptime.",
-      "You want one Apache 2.0 Go binary, with SQLite or Postgres.",
+      "You want errors, logs and analytics next to your uptime checks.",
+      "You want to check private networks with small agents.",
     ],
     pickOther: [
-      "You only need uptime monitors and status pages.",
-      "You want a mature tool for that, with more check types.",
+      "You only need uptime checks and status pages.",
+      "You need ping, DNS or push monitors, or many alert channels.",
     ],
-    rows: [
-      { label: "Scope", owlee: "Uptime, status pages, incidents, errors, replay, logs, traces, analytics", other: "Uptime monitors and status pages" },
-      { label: "Checks", owlee: "HTTP and TCP, plus private-network agents", other: "HTTP, TCP, ping, DNS, Docker and more" },
-      { label: "App", owlee: "One Go binary, SQLite or Postgres", other: "Self-hosted Node app" },
-      { label: "Maturity", owlee: "v0.1.0", other: "Mature monitoring tool" },
+    faq: [
+      {
+        q: "Which alert channels does Owlee have?",
+        a: "Email, webhooks, Slack, Discord and Telegram. Uptime Kuma supports many more.",
+      },
     ],
   },
   {
@@ -56,21 +86,34 @@ export const comparisons = [
     name: "Better Stack",
     title: "Owlee vs Better Stack",
     description:
-      "Owlee is a self-hosted, Apache 2.0 app for uptime, status pages, incidents, logs, errors and analytics. Better Stack is a managed SaaS for uptime, status pages, incidents and logs.",
-    summary: "Self-hosted Apache 2.0, against a managed SaaS for uptime, status pages, incidents and logs.",
+      "Owlee vs Better Stack: a short, honest comparison. Owlee is free, Apache 2.0 and self-hosted. Better Stack is a managed service for uptime, status pages, incidents, on-call and logs.",
+    summary: "Free and self-hosted, against a managed service with on-call.",
     answer:
-      "Owlee is self-hosted and Apache 2.0: one Go binary for uptime, status pages, incidents, logs, errors, traces and cookieless analytics. Better Stack is a managed SaaS for uptime, status pages, incidents and logs.",
+      "Pick Better Stack if you want a managed service with on-call and phone alerts. Pick Owlee if you want to run it yourself, for free, with errors and analytics included.",
+    rows: [
+      { label: "Uptime monitors", owlee: true, other: true },
+      { ...cron, other: true },
+      { label: "Public status pages", owlee: true, other: true },
+      { label: "Incidents", owlee: true, other: true },
+      { label: "On-call schedules", owlee: false, other: true },
+      { label: "Logs", owlee: true, other: true },
+      { label: "Self-hosted", owlee: true, other: false },
+      { label: "Open source", owlee: true, other: false },
+      { ...managedCloud, other: true },
+    ],
     pickOwlee: [
-      "You want to run it yourself, under Apache 2.0.",
-      "You want errors, session replay and cookieless analytics in the same binary.",
+      "You want to run it on your own server, for free.",
+      "You want errors, replay and web analytics in the same app.",
     ],
     pickOther: [
       "You want a managed service, not a server to run.",
-      "You want their hosted uptime, status page, incident and log product.",
+      "You need on-call schedules and phone alerts.",
     ],
-    rows: [
-      { label: "Hosting", owlee: "Self-hosted, one Go binary, Apache 2.0", other: "Managed SaaS" },
-      { label: "Maturity", owlee: "v0.1.0", other: "Hosted product" },
+    faq: [
+      {
+        q: "Does Owlee have a hosted version?",
+        a: "No. You run it yourself as one binary or one Docker container.",
+      },
     ],
   },
   {
@@ -78,23 +121,36 @@ export const comparisons = [
     name: "PostHog",
     title: "Owlee vs PostHog",
     description:
-      "Owlee is one Go binary with cookieless analytics, session replay, uptime, status pages and errors. PostHog is a full product analytics suite with feature flags and experiments.",
-    summary: "Cookieless analytics and monitoring in one binary, against PostHog's product analytics suite.",
+      "Owlee vs PostHog: a short, honest comparison. Owlee takes PostHog SDKs for cookieless analytics and feature flags, with uptime and status pages. PostHog is a full product analytics suite.",
+    summary: "Web analytics and monitoring in one binary, against a full product analytics suite.",
     answer:
-      "Owlee is cookieless web analytics, session replay, uptime, status pages and error tracking in one Go binary. It accepts PostHog SDKs and has feature flags for those SDKs. PostHog is the full product analytics suite, with feature flags and experiments.",
+      "Pick PostHog if product analytics, experiments and surveys are the main job. Pick Owlee if you want simple web analytics plus uptime, status pages and errors in one small app.",
+    rows: [
+      { label: "Web analytics", owlee: true, other: true },
+      { label: "Product analytics, funnels and retention", owlee: false, other: true },
+      { label: "Session replay", owlee: true, other: true },
+      { label: "Feature flags", owlee: true, other: true },
+      { label: "Experiments", owlee: false, other: true },
+      { label: "Surveys", owlee: false, other: true },
+      { label: "Error tracking", owlee: true, other: true },
+      { label: "Uptime monitors", owlee: true, other: false },
+      { label: "Public status pages", owlee: true, other: false },
+      { ...singleBinary, other: false },
+      { ...managedCloud, other: true },
+    ],
     pickOwlee: [
-      "You want lightweight cookieless analytics, plus uptime and status pages, in one binary.",
-      "You want a small self-host, not PostHog's larger stack.",
+      "You want web analytics, uptime and status pages in one app.",
+      "You want a small self-host, not a large stack.",
     ],
     pickOther: [
-      "You want product analytics, feature flags and experiments as the main product.",
-      "You want PostHog Cloud, or you will run PostHog's larger self-host.",
+      "You need funnels, experiments or surveys.",
+      "You want a managed service, or a mature product.",
     ],
-    rows: [
-      { label: "Analytics", owlee: "Cookieless page views, events, Web Vitals", other: "Product analytics and web analytics" },
-      { label: "Feature flags", owlee: "Rollouts, variants and payloads for PostHog SDKs", other: "Feature flags and experiments" },
-      { label: "Uptime and status pages", owlee: "Built in", other: "Not a PostHog product" },
-      { label: "App", owlee: "One Go binary, Apache 2.0, v0.1.0", other: "PostHog Cloud, or a larger self-host" },
+    faq: [
+      {
+        q: "Can I keep my PostHog SDKs?",
+        a: "Yes. Owlee accepts PostHog SDK events and serves feature flags to them.",
+      },
     ],
   },
   {
@@ -102,22 +158,36 @@ export const comparisons = [
     name: "OneUptime",
     title: "Owlee vs OneUptime",
     description:
-      "Owlee is one Go binary for a small self-host. OneUptime is a full observability platform. Its install runs an app, probes, Postgres, ClickHouse and Valkey.",
-    summary: "One Go binary, against OneUptime's multi-container observability platform.",
+      "Owlee vs OneUptime: a short, honest comparison. Both are open source and self-hosted. Owlee is one Go binary. OneUptime is a larger platform with on-call and metrics, and a multi-container install.",
+    summary: "One Go binary, against a multi-container observability platform.",
     answer:
-      "Owlee is one Go binary (SQLite or Postgres) for uptime, status pages, incidents, errors, replay, logs, traces and cookieless analytics. OneUptime is a full observability platform. Self-hosting it runs an app, probes, Postgres, ClickHouse and Valkey.",
+      "Pick OneUptime if you need on-call, metrics and many monitor types, and can run its multi-container stack. Pick Owlee if you want one small binary that covers uptime, status pages, errors, logs and traces.",
+    rows: [
+      { label: "Uptime monitors", owlee: true, other: true },
+      { ...cron, other: true },
+      { label: "Public status pages", owlee: true, other: true },
+      { label: "Incidents and maintenance", owlee: true, other: true },
+      { label: "On-call schedules", owlee: false, other: true },
+      { label: "Logs and traces", owlee: true, other: true },
+      { label: "Metrics", owlee: false, other: true },
+      { label: "Error tracking", owlee: true, other: true },
+      { ...singleBinary, other: false },
+      { label: "Open source", owlee: true, other: true },
+      { ...managedCloud, other: true },
+    ],
     pickOwlee: [
-      "You want a single binary and a small install.",
-      "SQLite or Postgres is enough, and v0.1.0 covers what you need.",
+      "You want one binary with SQLite or Postgres.",
+      "You want session replay and web analytics too.",
     ],
     pickOther: [
-      "You want the broader platform, including metrics.",
-      "You will run its multi-container install.",
+      "You need on-call schedules or metrics.",
+      "You can run an app, probes, Postgres, ClickHouse and Valkey.",
     ],
-    rows: [
-      { label: "Install", owlee: "One Go binary, SQLite or Postgres", other: "App, probes, Postgres, ClickHouse and Valkey" },
-      { label: "Scope", owlee: "Uptime, status pages, incidents, errors, replay, logs, traces, analytics", other: "Monitors, status pages, incidents, logs, metrics, traces, exceptions" },
-      { label: "Maturity", owlee: "v0.1.0", other: "Broader platform" },
+    faq: [
+      {
+        q: "Does Owlee store metrics?",
+        a: "No. It accepts OpenTelemetry metrics but does not store them yet.",
+      },
     ],
   },
 ];

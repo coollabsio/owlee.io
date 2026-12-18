@@ -1,7 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Check from "reicon/icons/Check";
+import X from "reicon/icons/X";
+import Clock from "reicon/icons/Clock";
+import Calendar from "reicon/icons/Calendar";
+import Roadmap from "reicon/icons/Roadmap";
 import { comparisons } from "../../data/comparisons.js";
-import { github, install } from "../../data/links.js";
+import { github, install, issues, release } from "../../data/links.js";
 
 export function getStaticPaths() {
   return comparisons.map((page) => ({
@@ -12,69 +18,152 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const others = comparisons.filter((item) => item.slug !== page.slug);
+const statusLabel = { progress: "In progress", planned: "Planned" };
+const statusIcon = { progress: Clock, planned: Calendar };
+const statusClass = {
+  progress: "bg-amber-400/10 text-amber-300 ring-amber-400/30 hover:bg-amber-400/20",
+  planned: "bg-brand/15 text-brand-light ring-brand/40 hover:bg-brand/25",
+};
+const hasGaps = page.rows.some((row) => row.status);
+const faq = [
+  ...page.faq,
+  {
+    q: "Is Owlee ready for production?",
+    a: "It is early. 0.1.0 is the first release. Back up before you upgrade, and pin a version tag.",
+  },
+];
+const linkClass = "text-fg-dim underline decoration-fg-faint underline-offset-2 hover:text-fg";
 ---
 
 <Layout title={page.title} description={page.description}>
   <div class="px-4">
     <p class="eyebrow">Compare</p>
     <h1 class="mx-auto mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-fg md:text-5xl">{page.title}</h1>
-    <p class="eyebrow mt-8">Short answer</p>
-    <p class="mx-auto mt-3 max-w-2xl text-base text-pretty text-fg-dim">{page.answer}</p>
+    <p class="mx-auto mt-5 max-w-2xl text-base text-pretty text-fg-dim md:text-lg">{page.answer}</p>
   </div>
 
   <div class="mx-auto mt-10 max-w-3xl px-4 text-left">
-    <h2 class="text-lg font-semibold tracking-tight text-fg">Which should I pick?</h2>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2">
-      <div class="card p-5">
-        <h3 class="text-sm font-medium text-fg">Pick Owlee when</h3>
-        <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-fg-dim">
-          {page.pickOwlee.map((item) => <li>{item}</li>)}
-        </ul>
+    <aside
+      class="flex gap-3 rounded-lg bg-brand/10 p-4 ring-1 ring-brand/40 sm:p-5"
+      aria-labelledby="young-title"
+    >
+      <Icon icon={Roadmap} class="mt-0.5 size-5 shrink-0 text-brand-light" />
+      <div class="text-sm text-fg-dim">
+        <p id="young-title" class="font-medium text-fg">
+          Owlee is young. <a class="underline decoration-brand-light/60 underline-offset-2 hover:decoration-brand-light" href={release}>v0.1.0</a> shipped on <span class="whitespace-nowrap">2026-12-15</span>.
+        </p>
+        <p class="mt-1">
+          {hasGaps ? "Gaps marked In progress or Planned in the table are being worked on now." : "We are closing the gaps in the table, one release at a time."}
+          {" "}Follow along or ask for a feature on GitHub.
+        </p>
+        <a
+          class="mt-3 inline-flex items-center gap-1 font-medium text-brand-light underline-offset-2 hover:underline"
+          href={issues}
+        >
+          See the open issues on GitHub
+        </a>
       </div>
-      <div class="card p-5">
-        <h3 class="text-sm font-medium text-fg">Pick {page.name} when</h3>
-        <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-fg-dim">
-          {page.pickOther.map((item) => <li>{item}</li>)}
-        </ul>
-      </div>
-    </div>
+    </aside>
 
-    <div class="card mt-8 overflow-x-auto">
+    <div class="card mt-6 overflow-hidden">
       <table class="w-full table-fixed border-collapse text-left text-sm">
-        <caption class="sr-only">{page.title}</caption>
+        <caption class="sr-only">Feature comparison of Owlee and {page.name}</caption>
         <thead>
           <tr class="border-b border-hairline text-xs font-medium tracking-wide text-fg-faint uppercase">
-            <th scope="col" class="w-[26%] px-3 py-3 font-medium sm:px-4"><span class="sr-only">Topic</span></th>
-            <th scope="col" class="px-3 py-3 font-medium sm:px-4">Owlee</th>
-            <th scope="col" class="px-3 py-3 font-medium sm:px-4">{page.name}</th>
+            <th scope="col" class="px-3 py-3 font-medium sm:px-4">Feature</th>
+            <th scope="col" class="w-28 px-2 py-3 text-center font-medium text-fg sm:w-36">Owlee</th>
+            <th scope="col" class="w-24 px-2 py-3 text-center font-medium sm:w-36">{page.name}</th>
           </tr>
         </thead>
         <tbody>
           {
             page.rows.map((row) => (
-              <tr class="border-b border-hairline last:border-b-0">
-                <th scope="row" class="px-3 py-3 text-left align-top font-medium break-words text-fg sm:px-4">{row.label}</th>
-                <td class="px-3 py-3 align-top break-words text-fg-dim sm:px-4">{row.owlee}</td>
-                <td class="px-3 py-3 align-top break-words text-fg-dim sm:px-4">{row.other}</td>
+              <tr class:list={["border-b border-hairline last:border-b-0", row.status && "bg-white/[0.02]"]}>
+                <th scope="row" class="px-3 py-3 align-middle font-normal break-words text-fg sm:px-4">{row.label}</th>
+                {[row.owlee, row.other].map((has, index) => (
+                  <td class="px-2 py-3 text-center align-middle">
+                    <span class="inline-flex flex-col items-center gap-1.5">
+                      {has ? (
+                        <span class="inline-flex size-6 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                          <Icon icon={Check} class="size-4" />
+                          <span class="sr-only">Yes</span>
+                        </span>
+                      ) : (
+                        <span class="inline-flex size-6 items-center justify-center rounded-full bg-white/[0.06] text-fg-faint">
+                          <Icon icon={X} class="size-3.5" />
+                          <span class="sr-only">No</span>
+                        </span>
+                      )}
+                      {index === 0 && row.status && (
+                        <a
+                          href={`${github}/issues/${row.issues[0]}`}
+                          class:list={[
+                            "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap ring-1 transition-colors",
+                            statusClass[row.status],
+                          ]}
+                          aria-label={`${statusLabel[row.status]}, see issue ${row.issues.map((n) => `#${n}`).join(" and ")}`}
+                        >
+                          <Icon icon={statusIcon[row.status]} class="size-3" />
+                          {statusLabel[row.status]}
+                        </a>
+                      )}
+                    </span>
+                  </td>
+                ))}
               </tr>
             ))
           }
         </tbody>
       </table>
     </div>
+    <p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-fg-faint">
+      <span class="inline-flex items-center gap-1.5"><Icon icon={Check} class="size-3.5 text-emerald-300" />Has it</span>
+      <span class="inline-flex items-center gap-1.5"><Icon icon={X} class="size-3.5" />Does not have it</span>
+      {page.rows.some((row) => row.status === "progress") && <span class="inline-flex items-center gap-1.5"><Icon icon={Clock} class="size-3.5 text-amber-300" />In progress</span>}
+      {page.rows.some((row) => row.status === "planned") && (
+        <span class="inline-flex items-center gap-1.5"><Icon icon={Calendar} class="size-3.5 text-brand-light" />Planned</span>
+      )}
+    </p>
 
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-primary" href={install}>Install</a>
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <div class="card p-5">
+        <h2 class="text-sm font-medium text-fg">Pick Owlee if</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-fg-dim">
+          {page.pickOwlee.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="card p-5">
+        <h2 class="text-sm font-medium text-fg">Pick {page.name} if</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-4 text-sm text-fg-dim">
+          {page.pickOther.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="mt-10 text-lg font-semibold tracking-tight text-fg">FAQ</h2>
+    <dl class="mt-3 space-y-4 text-sm">
+      {
+        faq.map((item) => (
+          <div>
+            <dt class="font-medium text-fg">{item.q}</dt>
+            <dd class="mt-1 text-fg-dim">{item.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={install}>Install Owlee</a>
       <a class="btn btn-neutral" href={github}>GitHub</a>
     </div>
 
     <h2 class="mt-12 text-sm font-medium text-fg">Other comparisons</h2>
     <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-      <li><a class="text-fg-dim underline decoration-fg-faint underline-offset-2 hover:text-fg" href="/compare">All</a></li>
+      <li><a class={linkClass} href="/compare">All</a></li>
       {
         others.map((item) => (
           <li>
-            <a class="text-fg-dim underline decoration-fg-faint underline-offset-2 hover:text-fg" href={`/compare/${item.slug}`}>{item.title}</a>
+            <a class={linkClass} href={`/compare/${item.slug}`}>{item.title}</a>
           </li>
         ))
       }

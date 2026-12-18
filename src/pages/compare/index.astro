@@ -1,32 +1,51 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Roadmap from "reicon/icons/Roadmap";
+import ArrowRight from "reicon/icons/ArrowRight";
 import { comparisons } from "../../data/comparisons.js";
+import { issues } from "../../data/links.js";
 ---
 
 <Layout
   title="Compare Owlee"
-  description="Short comparisons of Owlee with Sentry, Uptime Kuma, Better Stack, PostHog and OneUptime."
+  description="Short, honest comparisons of Owlee with Sentry, Uptime Kuma, Better Stack, PostHog and OneUptime. Each one fits on a screen."
 >
   <div class="px-4">
     <p class="eyebrow">Compare</p>
     <h1 class="mx-auto mt-3 max-w-3xl text-balance text-4xl font-semibold tracking-tight text-fg md:text-5xl">Compare Owlee</h1>
     <p class="mx-auto mt-4 max-w-2xl text-base text-pretty text-fg-dim">
-      Short notes on tools people compare with Owlee. One self-hosted Go binary, Apache 2.0, v0.1.0.
+      Owlee is one free, self-hosted Go binary for uptime, status pages, errors, logs, traces and analytics. Here is how it stacks up, gaps included.
     </p>
   </div>
-  <ul class="mx-auto mt-10 grid max-w-3xl gap-3 px-4 text-left">
-    {
-      comparisons.map((page) => (
-        <li>
-          <a
-            href={`/compare/${page.slug}`}
-            class="card block p-4 transition-colors hover:bg-white/[0.07] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"
-          >
-            <span class="text-sm font-medium text-fg">{page.title}</span>
-            <span class="mt-1 block text-sm text-fg-faint">{page.summary}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+
+  <div class="mx-auto mt-10 max-w-3xl px-4 text-left">
+    <aside class="flex gap-3 rounded-lg bg-brand/10 p-4 ring-1 ring-brand/40 sm:p-5">
+      <Icon icon={Roadmap} class="mt-0.5 size-5 shrink-0 text-brand-light" />
+      <div class="text-sm text-fg-dim">
+        <p class="font-medium text-fg">Owlee is young. v0.1.0 shipped on <span class="whitespace-nowrap">2026-12-15</span>.</p>
+        <p class="mt-1">Each page marks what Owlee lacks today, and which gaps are being worked on.</p>
+        <a class="mt-3 inline-flex font-medium text-brand-light underline-offset-2 hover:underline" href={issues}>See the open issues on GitHub</a>
+      </div>
+    </aside>
+
+    <ul class="mt-6 grid gap-3">
+      {
+        comparisons.map((page) => (
+          <li>
+            <a
+              href={`/compare/${page.slug}`}
+              class="card group flex items-center gap-4 p-4 transition-colors hover:bg-white/[0.07] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-medium text-fg">{page.title}</span>
+                <span class="mt-1 block text-sm text-fg-faint">{page.summary}</span>
+              </span>
+              <Icon icon={ArrowRight} class="size-4 shrink-0 text-fg-faint transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </Layout>
